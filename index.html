@@ -39,13 +39,84 @@
         <section id="test" class="content-section">
             <h2>Test</h2>
             <p>Take the diabetes risk assessment test.</p>
-            <div>
-                <h3>Personal Information </h3>
-                <input type="number" placeholder="Age" class="form-control mb-3">
+
+            <div class="test-section">
+
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label>Age</label>
+                            <input type="number" class="form-control">
+                        </div>
+                        <div class="field">
+                            <label>Gender</label>
+                            <div class="gender-group">
+                                <label><input type="radio" name="gender" value="Male"> Male</label>
+                                <label><input type="radio" name="gender" value="Female"> Female</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Health Metrics</h3>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label>Urea *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>Creatinine *</label>
+                            <input type="number" class="form-control" required  >
+                        </div>
+                        <div class="field">
+                            <label>HbA1c *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>Cholesterol *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>Triglycerides *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>HDL *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>LDL *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>VLDL *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                        <div class="field">
+                            <label>BMI (kg/m²) *</label>
+                            <input type="number" class="form-control" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="showBtn" class="submit-btn">Assess Risk</button>
             </div>
-            
+        </section>
+
+        <section id="results" class="content-section">
+            <h2>Results</h2>
+            <p>Your diabetes risk assessment results will be displayed here.</p>
         </section>
     </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; Data Mining Group 1. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
 
