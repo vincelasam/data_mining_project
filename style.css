@@ -143,3 +143,137 @@ main {
     color: #4a7f96;
     text-align: center;
 }
+
+.test-section {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 28px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1b5a74;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #8bceef;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 28px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 0.8rem;
+    color: #4a7f96;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.field .form-control {
+    border: 1.5px solid #c2e4f5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.95rem;
+    color: #1b5a74;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.field .form-control:focus {
+    border-color: #1b5a74;
+    box-shadow: 0 0 0 3px rgba(139, 206, 239, 0.25);
+    outline: none;
+    background: #f4f9fc;
+}
+
+.gender-group {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 9px 14px;
+}
+
+.gender-group label {
+    color: #1b5a74;
+    font-size: 0.9rem;
+    font-weight: 400;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.gender-group input[type="radio"] {
+    accent-color: #1b5a74;
+    width: 15px;
+    height: 15px;
+}
+
+.submit-btn {
+    align-self: flex-start;
+    background-color: #1b5a74;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 36px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: Poppins, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.submit-btn:hover {
+    background-color: #8bceef;
+    color: #1b5a74;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+#results {
+  opacity: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: opacity 0.5s ease, max-height 0.5s ease;
+}
+
+#results.show {
+  opacity: 1;
+  max-height: 500px;
+}
+
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #1a1a1a;
+    color: #555555;
+    font-size: 0.85rem;
+}
+
+footer p {
+    margin: 0;
+}
