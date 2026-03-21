@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Diabetes Risk Assessment</title>
+</head>
+<body>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-box">
+            <div class="spinner"></div>
+            <p>Analysing your data…</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav-wrapper">
+        <span class="nav-brand">Diabetes Risk Assessment</span>
+        <ul class="nav-links">
+            <li><a href="#home"><i class="bi bi-house"></i> Home</a></li>
+            <li><a href="#graphs"><i class="bi bi-graph-up"></i> Graphs</a></li>
+            <li><a href="#test"><i class="bi bi-clipboard-data"></i> Test</a></li>
+        </ul>
+    </nav>
+
+    <header id="home" class="title-section">
+        <div class="title">
+            <h1>DIABETES</h1>
+            <p>Risk Assessment</p>
+        </div>
+        <img src="static/images/World-Diabetes-Day-450x500.png"
+             alt="Ribbon Icon"
+             class="ribbon">
+    </header>
+
+    <main>
+        <!-- ── Graphs / Dataset overview section ─────────────────────────────── -->
+        <section id="graphs" class="content-section">
+            <h2>Dataset Overview</h2>
+            <p>Statistics from the training dataset used by the prediction model.</p>
+            <!-- dataset stats injected here by script.js -->
+        </section>
+
+        <!-- ── Test / Form section ────────────────────────────────────────────── -->
+        <section id="test" class="content-section">
+            <h2>Risk Assessment</h2>
+            <p>Enter your biomedical measurements to receive a personalised diabetes risk prediction.</p>
+
+            <div class="test-section">
+
+                <div class="form-group">
+                    <h3>Personal Information</h3>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="f-age">Age</label>
+                            <input id="f-age" type="number" min="1" max="120" step="1"
+                                   class="form-control" placeholder="e.g. 45">
+                        </div>
+                        <div class="field">
+                            <label>Gender</label>
+                            <div class="gender-group">
+                                <label><input type="radio" name="gender" value="Male"> Male</label>
+                                <label><input type="radio" name="gender" value="Female"> Female</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <h3>Health Metrics</h3>
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="f-urea">Urea <span class="unit">(mmol/L)</span></label>
+                            <input id="f-urea" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 4.7">
+                        </div>
+                        <div class="field">
+                            <label for="f-creatinine">Creatinine <span class="unit">(µmol/L)</span></label>
+                            <input id="f-creatinine" type="number" step="1" class="form-control"
+                                   placeholder="e.g. 70">
+                        </div>
+                        <div class="field">
+                            <label for="f-hba1c">HbA1c <span class="unit">(%)</span></label>
+                            <input id="f-hba1c" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 6.5">
+                        </div>
+                        <div class="field">
+                            <label for="f-cholesterol">Cholesterol <span class="unit">(mmol/L)</span></label>
+                            <input id="f-cholesterol" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 4.2">
+                        </div>
+                        <div class="field">
+                            <label for="f-triglycerides">Triglycerides <span class="unit">(mmol/L)</span></label>
+                            <input id="f-triglycerides" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 1.2">
+                        </div>
+                        <div class="field">
+                            <label for="f-hdl">HDL <span class="unit">(mmol/L)</span></label>
+                            <input id="f-hdl" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 1.1">
+                        </div>
+                        <div class="field">
+                            <label for="f-ldl">LDL <span class="unit">(mmol/L)</span></label>
+                            <input id="f-ldl" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 2.4">
+                        </div>
+                        <div class="field">
+                            <label for="f-vldl">VLDL <span class="unit">(mmol/L)</span></label>
+                            <input id="f-vldl" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 0.5">
+                        </div>
+                        <div class="field">
+                            <label for="f-bmi">BMI <span class="unit">(kg/m²)</span></label>
+                            <input id="f-bmi" type="number" step="0.1" class="form-control"
+                                   placeholder="e.g. 24.5">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="assessBtn" class="submit-btn">
+                    <i class="bi bi-activity"></i> Assess Risk
+                </button>
+            </div>
+        </section>
+
+        <!-- ── Results section (populated by script.js) ───────────────────────── -->
+        <section id="results" class="content-section"></section>
+    </main>
+
+    <footer>
+        <p>&copy; Data Mining Group 1. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
